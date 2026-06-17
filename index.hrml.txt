@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Do You Love Me?</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    margin-top:100px;
+    background:linear-gradient(135deg,#ffe6f0,#ffd6eb);
+    overflow:hidden;
+}
+
+h1{
+    color:#ff1493;
+    font-size:40px;
+}
+
+button{
+    padding:12px 24px;
+    font-size:20px;
+    margin:10px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+#yesBtn{
+    background:#4CAF50;
+    color:white;
+    transition:0.3s;
+}
+
+#noBtn{
+    background:#f44336;
+    color:white;
+}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    bottom:-50px;
+    font-size:30px;
+    animation:floatUp 8s linear infinite;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Do you love me? ❤️🥰💖</h1>
+
+<div style="font-size:50px;">
+💖 🥰 🌹 ❤️ 😘 💕
+</div>
+
+<br>
+
+<button id="yesBtn" onclick="yesClick()">Yes ❤️</button>
+<button id="noBtn" onclick="noClick()">No 😢</button>
+
+<script>
+let noCount = 0;
+let yesSize = 1;
+
+const questions = [
+    "Are you sure? 🥺💔",
+    "Really sure? 😢❤️",
+    "Please think again 🥰💕",
+    "Last chance... 😭💖"
+];
+
+function noClick() {
+    noCount++;
+    yesSize += 0.5;
+
+    document.getElementById("yesBtn").style.transform =
+        `scale(${yesSize})`;
+
+    if (noCount <= 4) {
+        document.getElementById("question").innerText =
+            questions[noCount - 1];
+    }
+
+    if (noCount >= 4) {
+        document.getElementById("noBtn").style.display = "none";
+        document.getElementById("question").innerText =
+            "You only have one choice now ❤️😘";
+    }
+}
+
+function yesClick() {
+    document.body.innerHTML = `
+    <div style="margin-top:120px;">
+        <h1 style="color:#ff1493;font-size:55px;">
+            Yey! I knew it 😘<br>
+            I love you too ❤️🥰💖
+        </h1>
+
+        <div style="font-size:70px;">
+            🎉 ❤️ 💖 🥰 🌹 💕 😘 🎊
+        </div>
+
+        <p style="font-size:30px;color:#ff1493;">
+            Forever & Always 💞
+        </p>
+    </div>
+    `;
+
+    // Create many floating hearts
+    for(let i=0;i<40;i++){
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML=["❤️","💖","💕","🥰","😘"][Math.floor(Math.random()*5)];
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(Math.random()*4+4)+"s";
+        heart.style.fontSize=(Math.random()*30+20)+"px";
+        document.body.appendChild(heart);
+    }
+}
+</script>
+
+</body>
+</html>
